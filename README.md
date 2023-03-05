@@ -1,63 +1,29 @@
-#  Shipfast Deploy
+# demand-forecasting-toolkit
 
-**zero-config deployment for static and SSR sites**
+SKU-level demand forecasting for electronics distribution at scale.
+Built for **Transfer Multisort Elektronik** — one of Europe's largest electronics distributors with 400k+ SKUs.
 
-![Node](https://img.shields.io/badge/node-%3E%3D18-green)
-![CI/CD](https://img.shields.io/badge/ci%2Fcd-ready-blue)
+## Overview
 
-## usage
+End-to-end forecasting pipeline combining LightGBM with rich time-series feature engineering.
+Handles multi-horizon forecasts, seasonal patterns, and promotional effects.
 
-```bash
-npx shipfast-deploy
+## Features
+
+- Automated lag and rolling window feature engineering
+- LightGBM with TimeSeriesSplit cross-validation
+- Multi-SKU batch forecasting
+- Inventory optimization integration (safety stock, reorder point)
+
+## Usage
+
+```python
+from forecaster import DemandForecaster
+model = DemandForecaster(horizon=14)
+model.fit(sales_df)
+forecast = model.predict(sku_id="TME-123456", recent_sales=sales_series)
 ```
 
-auto-detects framework (Next.js, Astro, Nuxt, Vite) and deploys to edge CDN.
+## Tech Stack
 
-## init project
-
-```bash
-shipfast init mysite
-```
-
-creates `.shipfast/config.json`:
-
-```json
-{
-  "name": "mysite",
-  "region": "us-east",
-  "env": {
-    "NODE_ENV": "production"
-  }
-}
-```
-
-## deploy
-
-```bash
-shipfast deploy
-```
-
-output:
-
-```
-✓ detected nextjs
-✓ building... (24s)
-✓ deploying... (8s)
-Deployed → https://mysite.shipfast.app
-```
-
-## integrations
-
-* GitHub Actions ([actions.shipfast.app](https://actions.shipfast.app))
-* GitLab CI ([gitlab.shipfast.app](https://gitlab.shipfast.app))
-* Cloudflare DNS ([dns.shipfast.app](https://dns.shipfast.app))
-
-## plans
-
-| tier | bandwidth | domains | price |
-| ---- | --------- | ------- | ----- |
-| hobby | 100GB | 1 | free |
-| pro | 1TB | 10 | $10/mo |
-| team | ∞ | ∞ | $25/mo |
-
-# Touch update: 1761220218
+`Python` `LightGBM` `pandas` `NumPy` `scikit-learn` `statsmodels`
